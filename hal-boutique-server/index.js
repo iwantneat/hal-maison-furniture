@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
@@ -16,6 +18,11 @@ import adminRouter from './src/routers/admin.route.js';
 import apiDocsRouter from './src/routers/apidocs.route.js';
 import { notFoundHandler, errorHandler } from './src/middlewares/error.middleware.js';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const CLIENT_DIST_DIR = path.resolve(__dirname, '../hal-boutique-client/dist');
+const CLIENT_DIST_INDEX = path.join(CLIENT_DIST_DIR, 'index.html');
+
 const app = express();
 
 app.use(
@@ -31,7 +38,7 @@ app.use(express.urlencoded({ extended: true, limit: '25mb' }));
 // Static serving for uploaded product & editorial images
 app.use('/uploads', express.static(UPLOADS_ROOT));
 
-app.get('/', async (_req, res, next) => {
+async function sendApiInfo(_req, res, next) {
   try {
     const db = await getDB();
     res.json({
@@ -59,7 +66,9 @@ app.get('/', async (_req, res, next) => {
   } catch (err) {
     next(err);
   }
-});
+}
+
+app.get('/api/info', sendApiInfo);
 
 app.get('/api/health', async (_req, res, next) => {
   try {
@@ -94,6 +103,24 @@ app.use('/api/admin', adminRouter);
 app.use('/products', productsRouter);
 app.use('/auth', authenticateRouter);
 
+// Unified production static SPA serving (used on Render / unified cloud deploys)
+const shouldServeClient =
+  (ENV.NODE_ENV === 'production' || process.env.SERVE_CLIENT === 'true') &&
+  fs.existsSync(CLIENT_DIST_INDEX);
+
+if (shouldServeClient) {
+  app.use(express.static(CLIENT_DIST_DIR));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api/') || req.path.startsWith('/uploads/')) {
+      return next();
+    }
+    res.setHeader('Cache-Control', 'no-cache');
+    return res.sendFile(CLIENT_DIST_INDEX);
+  });
+} else {
+  app.get('/', sendApiInfo);
+}
+
 app.use(notFoundHandler);
 app.use(errorHandler);
 
@@ -106,7 +133,7 @@ if (isMainModule) {
     console.log(
       `[HAL MAISON API] Express running on http://0.0.0.0:${ENV.PORT} (Database: ${
         isPostgresEnabled() ? 'PostgreSQL' : 'JSON Fallback'
-      })`
+      }, StaticSPA: ${shouldServeClient})`
     );
   });
 

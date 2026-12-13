@@ -1,5 +1,5 @@
 # ============================================================================
-# Render.com Cloud Blueprint (1-Click Deploy: PostgreSQL + Express API + React Web)
+# Render.com Unified Web Service + PostgreSQL Blueprint
 # ============================================================================
 databases:
   - name: hal-maison-postgres
@@ -9,12 +9,11 @@ databases:
 
 services:
   - type: web
-    name: hal-maison-api
+    name: hal-maison-furniture
     runtime: node
-    rootDir: hal-boutique-server
     plan: free
-    buildCommand: npm ci
-    startCommand: node index.js
+    buildCommand: npm run build
+    startCommand: npm start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
@@ -29,17 +28,3 @@ services:
           property: connectionString
       - key: JWT_SECRET
         generateValue: true
-
-  - type: web
-    name: hal-maison-web
-    runtime: static
-    rootDir: hal-boutique-client
-    buildCommand: npm ci && npm run build
-    staticPublishPath: ./dist
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
-    envVars:
-      - key: VITE_API_URL
-        sync: false

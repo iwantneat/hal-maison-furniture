@@ -11,6 +11,27 @@ const SCHEMA_SQL_PATH = path.resolve(__dirname, './schema.sql');
 
 let poolInstance = null;
 
+function buildCleanConnectionConfig(rawUrl, useSsl) {
+  if (!useSsl) {
+    return { connectionString: rawUrl, ssl: false };
+  }
+  try {
+    const parsed = new URL(rawUrl);
+    parsed.searchParams.delete('sslmode');
+    parsed.searchParams.delete('sslrootcert');
+    parsed.searchParams.delete('channel_binding');
+    return {
+      connectionString: parsed.toString(),
+      ssl: { rejectUnauthorized: false },
+    };
+  } catch {
+    return {
+      connectionString: rawUrl,
+      ssl: { rejectUnauthorized: false },
+    };
+  }
+}
+
 export function isPostgresEnabled() {
   return ENV.STORAGE_DRIVER === 'postgres' && Boolean(ENV.DATABASE_URL);
 }
@@ -22,12 +43,12 @@ export function getPgPool() {
     );
   }
   if (!poolInstance) {
+    const connCfg = buildCleanConnectionConfig(ENV.DATABASE_URL, ENV.DATABASE_SSL);
     poolInstance = new Pool({
-      connectionString: ENV.DATABASE_URL,
+      ...connCfg,
       max: Number(process.env.PG_POOL_MAX) || 12,
       idleTimeoutMillis: 30000,
-      connectionTimeoutMillis: 8000,
-      ssl: ENV.DATABASE_SSL ? { rejectUnauthorized: false } : false,
+      connectionTimeoutMillis: 10000,
     });
 
     poolInstance.on('error', (err) => {

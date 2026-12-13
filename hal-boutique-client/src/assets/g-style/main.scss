@@ -1,0 +1,202 @@
+:root {
+  --bg-ivory: #faf8f5;
+  --bg-surface: #ffffff;
+  --bg-sand: #f2ede4;
+  --bg-sand-deep: #e7dfd2;
+  --bg-dark: #181614;
+  --bg-dark-elevated: #23201d;
+  --text-primary: #1c1917;
+  --text-secondary: #635b53;
+  --text-muted: #8c8277;
+  --accent-bronze: #9a7b4f;
+  --accent-bronze-dark: #7d6139;
+  --accent-bronze-light: #efe7da;
+  --border-subtle: rgba(28, 25, 23, 0.1);
+  --border-strong: rgba(28, 25, 23, 0.22);
+  --shadow-soft: 0 12px 34px rgba(24, 22, 20, 0.06);
+  --shadow-hover: 0 20px 44px rgba(24, 22, 20, 0.12);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --container-max: 1280px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-ivory);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .serif-heading {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+li {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button, input, select, textarea {
+  font-family: var(--font-sans);
+}
+
+.pointer {
+  cursor: pointer;
+}
+
+.unselect {
+  user-select: none;
+}
+
+.hm-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.hm-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-bronze);
+  margin-bottom: 10px;
+}
+
+.hm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 28px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.25s ease;
+
+  &-primary {
+    background-color: var(--bg-dark);
+    color: #fff;
+    border-color: var(--bg-dark);
+
+    &:hover {
+      background-color: var(--accent-bronze-dark);
+      border-color: var(--accent-bronze-dark);
+      transform: translateY(-1px);
+    }
+  }
+
+  &-bronze {
+    background-color: var(--accent-bronze);
+    color: #fff;
+    border-color: var(--accent-bronze);
+
+    &:hover {
+      background-color: var(--accent-bronze-dark);
+      border-color: var(--accent-bronze-dark);
+      transform: translateY(-1px);
+    }
+  }
+
+  &-outline {
+    background-color: transparent;
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+
+    &:hover {
+      border-color: var(--bg-dark);
+      background-color: var(--bg-dark);
+      color: #fff;
+    }
+  }
+}
+
+/* Luxury Toast Notification */
+.hm-toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 420px;
+  padding: 15px 22px;
+  background-color: var(--bg-dark);
+  color: #fff;
+  border-left: 4px solid var(--accent-bronze);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
+  font-size: 14px;
+  animation: toastSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  &.is-error {
+    border-left-color: #d9534f;
+  }
+
+  &_dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--accent-bronze);
+    flex-shrink: 0;
+  }
+
+  &.is-error .hm-toast_dot {
+    background-color: #d9534f;
+  }
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Skeleton shimmer */
+.hm-skeleton {
+  background: linear-gradient(90deg, #ece7df 25%, #f5f2ec 50%, #ece7df 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: var(--radius-md);
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

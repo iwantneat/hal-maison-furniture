@@ -1,0 +1,465 @@
+.hm-home {
+  display: flex;
+  flex-direction: column;
+  gap: 84px;
+}
+
+.hm-section-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 38px;
+
+  h2 {
+    font-size: 38px;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 15px;
+    color: var(--text-secondary);
+  }
+
+  &.is-split {
+    max-width: none;
+    text-align: left;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+}
+
+.hm-hero {
+  padding: 40px 0 12px;
+
+  &_grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 44px;
+    align-items: center;
+  }
+
+  &_content {
+    h1 {
+      font-size: clamp(38px, 4.2vw, 56px);
+      line-height: 1.12;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+    }
+
+    p {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      margin-bottom: 30px;
+      max-width: 540px;
+    }
+  }
+
+  &_actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+
+  &_stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  &_stat {
+    display: flex;
+    flex-direction: column;
+
+    strong {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      color: var(--accent-bronze-dark);
+    }
+
+    span {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+  }
+
+  &_main-frame {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-hover);
+    aspect-ratio: 16 / 11;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &_floating-card {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    max-width: 390px;
+    background: rgba(24, 22, 20, 0.88);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    padding: 18px 22px;
+    border-radius: var(--radius-md);
+    border-left: 3px solid var(--accent-bronze);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    span {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: #e2c18c;
+    }
+
+    strong {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+    }
+
+    a {
+      font-size: 12px;
+      color: #e2c18c;
+      margin-top: 4px;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.hm-rooms_strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.hm-room-tile {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.07);
+  }
+
+  &_overlay {
+    position: absolute;
+    inset: 0;
+    padding: 20px;
+    background: linear-gradient(to top, rgba(18, 16, 14, 0.88) 0%, rgba(18, 16, 14, 0.12) 60%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    span {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #e2c18c;
+    }
+
+    h3 {
+      font-size: 24px;
+      margin: 2px 0 4px;
+    }
+
+    small {
+      font-size: 12px;
+      color: #dad3ca;
+    }
+  }
+}
+
+.hm-collections {
+  background-color: var(--bg-sand);
+  padding: 76px 0;
+
+  &_grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+  }
+}
+
+.hm-col-card {
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  &_img {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+  }
+
+  &:hover &_img img {
+    transform: scale(1.05);
+  }
+
+  &_body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    h3 {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      flex: 1;
+    }
+  }
+
+  &_cta {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-bronze-dark);
+  }
+}
+
+.hm-product-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.hm-room-showcase {
+  background-color: var(--bg-sand);
+  padding: 76px 0;
+}
+
+.hm-room-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.hm-room-tab {
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+
+  &.is-active,
+  &:hover {
+    background-color: var(--bg-dark);
+    border-color: var(--bg-dark);
+    color: #fff;
+  }
+}
+
+.hm-room-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+
+  &_banner {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    height: 340px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &_caption {
+    position: absolute;
+    inset: 0;
+    padding: 40px;
+    background: linear-gradient(to right, rgba(20, 18, 16, 0.86) 0%, rgba(20, 18, 16, 0.25) 65%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    max-width: 560px;
+
+    span {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #e2c18c;
+      margin-bottom: 6px;
+    }
+
+    h3 {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 14.5px;
+      color: #ded8cf;
+      margin-bottom: 22px;
+    }
+  }
+}
+
+.hm-craft-banner {
+  margin-top: 48px;
+  background-color: var(--bg-dark);
+  color: #e8e1d7;
+  border-radius: var(--radius-lg);
+  padding: 38px 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+
+  &_item {
+    strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: #e2c18c;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 13.5px;
+      color: #bcb4a9;
+      line-height: 1.65;
+    }
+  }
+}
+
+.hm-journal_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.hm-journal-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  &_img {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &_body {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+  }
+
+  &_meta {
+    display: flex;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-bronze);
+    margin-bottom: 8px;
+  }
+
+  &_more {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent-bronze-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hm-hero_grid {
+    grid-template-columns: 1fr;
+  }
+  .hm-rooms_strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hm-collections_grid,
+  .hm-product-grid-3,
+  .hm-craft-banner,
+  .hm-journal_grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,102 @@
+.hm-contacts {
+  &_hero {
+    background-color: var(--bg-sand);
+    padding: 52px 0 44px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-subtle);
+
+    h1 {
+      font-size: clamp(32px, 3.6vw, 46px);
+      margin-bottom: 12px;
+    }
+
+    p {
+      max-width: 700px;
+      margin: 0 auto;
+      color: var(--text-secondary);
+    }
+  }
+
+  &_grid {
+    padding-top: 48px;
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 36px;
+    align-items: start;
+  }
+
+  &_info {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  &_card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 26px;
+
+    h3 {
+      font-size: 24px;
+      margin-bottom: 14px;
+    }
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+
+      strong {
+        color: var(--text-primary);
+      }
+    }
+  }
+
+  &_link {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--accent-bronze-dark);
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &_form,
+  &_confirmed {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 32px;
+    box-shadow: var(--shadow-soft);
+
+    h3,
+    h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+  }
+
+  &_confirmed p {
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 960px) {
+  .hm-contacts_grid {
+    grid-template-columns: 1fr;
+  }
+}

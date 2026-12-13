@@ -1,0 +1,17 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies & builds
+node_modules/
+dist/
+
+# Runtime database & uploaded files
+hal-boutique-server/src/data/database.json
+hal-boutique-server/uploads/
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log

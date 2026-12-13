@@ -155,3 +155,27 @@
     color: #fff;
   }
 }
+
+@media (hover: none), (max-width: 768px) {
+  .hm-card {
+    &_quickadd {
+      opacity: 1;
+      transform: none;
+      left: auto;
+      right: 10px;
+      bottom: 10px;
+      padding: 7px 12px;
+      font-size: 11px;
+      border-radius: 999px;
+      background-color: rgba(24, 22, 20, 0.86);
+    }
+
+    &_body {
+      padding: 14px 15px 16px;
+    }
+
+    &_title {
+      font-size: 18.5px;
+    }
+  }
+}

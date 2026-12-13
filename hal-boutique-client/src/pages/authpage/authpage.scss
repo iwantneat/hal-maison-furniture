@@ -129,13 +129,33 @@
 }
 
 @media (max-width: 900px) {
+  .hm-auth {
+    padding: 18px 14px;
+  }
   .hm-auth_shell {
     grid-template-columns: 1fr;
   }
   .hm-auth_visual {
-    min-height: 240px;
+    min-height: 190px;
+
+    &-overlay {
+      padding: 20px;
+
+      h2 {
+        font-size: 24px;
+        margin-bottom: 6px;
+      }
+
+      p {
+        font-size: 13px;
+      }
+    }
   }
   .hm-auth_panel {
-    padding: 32px 24px;
+    padding: 24px 18px;
+
+    h1 {
+      font-size: 28px;
+    }
   }
 }

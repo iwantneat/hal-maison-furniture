@@ -112,9 +112,28 @@
 @media (max-width: 960px) {
   .hm-sr-card {
     grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 18px;
 
     &.is-reversed .hm-sr-card_media {
       order: 0;
     }
+
+    &_body h2 {
+      font-size: 25px;
+    }
+
+    &_actions .hm-btn {
+      flex: 1;
+    }
+  }
+
+  .hm-showrooms_hero {
+    padding: 34px 0 28px;
+  }
+
+  .hm-showrooms_list {
+    padding-top: 28px;
+    gap: 24px;
   }
 }

@@ -17,6 +17,7 @@
     z-index: 1;
     width: min(480px, 100vw);
     height: 100vh;
+    height: 100dvh;
     background-color: var(--bg-ivory);
     display: flex;
     flex-direction: column;
@@ -252,4 +253,39 @@
   background-color: var(--bg-sand);
   padding: 2px 8px;
   border-radius: 999px;
+}
+
+@media (max-width: 640px) {
+  .hm-drawer {
+    &_header {
+      padding: 16px 18px 14px;
+
+      h3 {
+        font-size: 21px;
+      }
+    }
+
+    &_searchbox,
+    &_body {
+      padding: 14px 16px;
+    }
+
+    &_footer {
+      padding: 16px 16px 20px;
+    }
+  }
+
+  .hm-cart-item {
+    padding: 11px;
+    gap: 11px;
+
+    &_img {
+      width: 74px;
+      height: 74px;
+    }
+
+    &_info h4 {
+      font-size: 13.5px;
+    }
+  }
 }

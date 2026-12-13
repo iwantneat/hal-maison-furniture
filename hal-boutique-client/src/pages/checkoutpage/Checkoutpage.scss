@@ -337,8 +337,69 @@
 @media (max-width: 960px) {
   .hm-checkout_grid {
     grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .hm-checkout_summary {
+    position: static;
   }
   .hm-form-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hm-checkout {
+    padding-top: 22px;
+
+    &_header {
+      margin-bottom: 20px;
+
+      h1 {
+        font-size: 27px;
+      }
+    }
+
+    &_form,
+    &_summary {
+      padding: 20px 16px;
+    }
+
+    &_submit-row {
+      flex-direction: column-reverse;
+
+      .hm-btn {
+        width: 100%;
+      }
+    }
+  }
+
+  .hm-summary-item {
+    grid-template-columns: 58px 1fr;
+
+    &_price {
+      grid-column: 2;
+    }
+  }
+
+  .hm-voucher-box_row {
+    flex-direction: column;
+
+    .hm-btn {
+      width: 100%;
+    }
+  }
+
+  .hm-order-success {
+    padding: 28px 18px;
+    margin: 20px auto;
+
+    h1 {
+      font-size: 26px;
+    }
+
+    &_box {
+      grid-template-columns: 1fr;
+      padding: 16px;
+    }
   }
 }

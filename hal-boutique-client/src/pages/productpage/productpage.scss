@@ -160,13 +160,101 @@
 }
 
 @media (max-width: 960px) {
+  .hm-shop_toolbar {
+    position: static;
+    padding: 14px 0;
+  }
+
   .hm-shop_grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
   }
 }
 
 @media (max-width: 640px) {
-  .hm-shop_grid {
-    grid-template-columns: 1fr;
+  .hm-shop {
+    &_hero {
+      padding: 24px 0 22px;
+
+      h1 {
+        font-size: 28px;
+      }
+    }
+
+    &_desc {
+      font-size: 13.5px;
+      margin-bottom: 16px;
+    }
+
+    &_room-pills {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      .hm-pill {
+        flex-shrink: 0;
+        padding: 7px 15px;
+        font-size: 12.5px;
+      }
+    }
+
+    &_toolbar-inner {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    &_filters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+
+      select,
+      input {
+        width: 100%;
+        font-size: 13px;
+      }
+    }
+
+    &_kw {
+      grid-column: 1 / -1;
+      width: 100%;
+    }
+
+    &_clear {
+      grid-column: 1 / -1;
+    }
+
+    &_sort {
+      justify-content: space-between;
+      width: 100%;
+
+      select {
+        flex: 1;
+        max-width: 210px;
+      }
+    }
+
+    &_content {
+      padding-top: 22px;
+    }
+
+    &_grid {
+      grid-template-columns: 1fr;
+    }
+
+    &_empty {
+      padding: 40px 16px;
+
+      h3 {
+        font-size: 22px;
+      }
+    }
   }
 }

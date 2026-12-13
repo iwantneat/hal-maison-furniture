@@ -98,5 +98,17 @@
 @media (max-width: 960px) {
   .hm-contacts_grid {
     grid-template-columns: 1fr;
+    padding-top: 26px;
+    gap: 22px;
+  }
+
+  .hm-contacts_hero {
+    padding: 34px 0 28px;
+  }
+
+  .hm-contacts_card,
+  .hm-contacts_form,
+  .hm-contacts_confirmed {
+    padding: 20px 16px;
   }
 }

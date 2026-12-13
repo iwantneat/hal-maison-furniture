@@ -308,9 +308,40 @@
 
 @media (max-width: 900px) {
   .hm-user {
+    padding-top: 22px;
     grid-template-columns: 1fr;
+    gap: 20px;
   }
   .hm-user_sidebar {
     position: static;
+    padding: 18px;
+  }
+  .hm-user_nav {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 4px;
+
+    button {
+      white-space: nowrap;
+      flex-shrink: 0;
+
+      &.is-logout {
+        margin-top: 0;
+      }
+    }
+  }
+  .hm-panel {
+    padding: 20px 16px;
+
+    h2 {
+      font-size: 24px;
+    }
+  }
+  .hm-order-item {
+    grid-template-columns: 56px 1fr;
+
+    &_price {
+      grid-column: 2;
+    }
   }
 }

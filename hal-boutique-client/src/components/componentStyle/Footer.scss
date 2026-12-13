@@ -149,7 +149,31 @@
 }
 
 @media (max-width: 600px) {
-  .hm-footer_grid {
-    grid-template-columns: 1fr;
+  .hm-footer {
+    margin-top: 52px;
+
+    &_top {
+      padding: 36px 16px 30px;
+      gap: 20px;
+    }
+
+    &_cta h2 {
+      font-size: 26px;
+    }
+
+    &_cta-actions {
+      width: 100%;
+
+      .hm-btn {
+        flex: 1;
+        text-align: center;
+      }
+    }
+
+    &_grid {
+      padding: 36px 16px;
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
   }
 }

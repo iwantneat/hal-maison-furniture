@@ -1,6 +1,6 @@
 import bcrypt from 'bcrypt';
 import { getDB, updateDB } from '../models/store.model.js';
-import { createUserDocument } from '../models/mongoSchema.model.js';
+import { createUserDocument } from '../models/user.model.js';
 import { signAccessToken } from '../middlewares/JWTAction.middleware.js';
 
 function sanitizeUser(user) {
